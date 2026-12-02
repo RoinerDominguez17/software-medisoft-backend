@@ -11,22 +11,27 @@ public class PacienteService {
     private final PacienteRepository pacienteRepository;
 
     public Paciente registrarPaciente(Paciente paciente) {
+        paciente.setEstado(true);
         return pacienteRepository.save(paciente);
     }
 
-    public List<Paciente> listaPacientes() {
+    public List<Paciente> listadoPacientes() {
         return pacienteRepository.findAll();
     }
 
     public Paciente consultarPaciente(String numeroDocumento) {
-        return pacienteRepository.findByNumeroDocumento(numeroDocumento).orElseThrow(() -> new RuntimeException("Paciente no encontrado"));
+        return pacienteRepository.findByNumeroDocumento(numeroDocumento).orElseThrow(()
+                -> new RuntimeException("Paciente no encontrado"));
     }
 
-    public Paciente editarPaciente(String numeroDocumento, Paciente datosNuevos) {
+    public Paciente actualizarPaciente(String numeroDocumento, Paciente datosNuevos) {
+
         Paciente pacienteExistente = consultarPaciente(numeroDocumento);
 
-        pacienteExistente.setNombres(datosNuevos.getNombres());
-        pacienteExistente.setApellidos(datosNuevos.getApellidos());
+        pacienteExistente.setPrimerNombre(datosNuevos.getPrimerNombre());
+        pacienteExistente.setSegundoNombre(datosNuevos.getSegundoNombre());
+        pacienteExistente.setPrimerApellido(datosNuevos.getPrimerApellido());
+        pacienteExistente.setSegundoApellido(datosNuevos.getSegundoApellido());
         pacienteExistente.setDireccion(datosNuevos.getDireccion());
         pacienteExistente.setTelefono(datosNuevos.getTelefono());
         pacienteExistente.setEmail(datosNuevos.getEmail());

@@ -1,6 +1,8 @@
 package com.medisoftbackend.paciente;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
 import lombok.*;
 
 import java.time.LocalDate;
@@ -14,36 +16,66 @@ import java.time.LocalDate;
 public class Paciente {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(unique = true, nullable = false, length = 20)
+    @NotBlank(message = "numero de documento es obligatorio")
+    @Size(max = 50)
+    @Column(unique = true, nullable = false, length = 50)
     private String numeroDocumento;
 
-    @Column(nullable = false, length = 100)
-    private String nombres;
+    @NotBlank(message = "Diligenciar campo obligatorio")
+    @Size(max = 50)
+    @Column(nullable = false, length = 50)
+    private String primerNombre;
 
-    @Column(nullable = false, length = 100)
-    private String apellidos;
+    @Size(max = 50)
+    @Column(length = 50)
+    private String segundoNombre;
 
-    @Column(nullable = false, length = 10)
+    @NotBlank(message = "Diligenciar campo obligatorio")
+    @Size(max = 50)
+    @Column(nullable = false, length = 50)
+    private String primerApellido;
+
+    @Size(max = 50)
+    @Column(length = 50)
+    private String segundoApellido;
+
+    @NotBlank(message = "Diligenciar campo obligatorio")
+    @Size(max = 15)
+    @Column(nullable = false, length = 15)
     private String sexo;
 
+    @NotNull(message = "Diligenciar campo obligatorio")
+    @Past(message = "Debe ingresar fecha de nacimiento valida")
+    @JsonFormat (pattern = "dd-MM-yyyy")
+    @Column(nullable = false)
     private LocalDate fechaNacimiento;
 
-    @Column(length = 100)
+    @NotBlank(message = "Diligenciar campo obligatorio")
+    @Email(message = "Ingrese un correo valido")
+    @Size(max = 100)
+    @Column(nullable = false ,length = 100)
     private String email;
 
-    @Column(length = 150)
+    @NotBlank(message = "Diligenciar campo obligatorio")
+    @Size(max = 150)
+    @Column(nullable = false,length = 150)
     private String direccion;
 
+    @Size(max = 15)
     @Column(length = 15)
     private String telefono;
 
-    @Column(length = 15)
+    @NotBlank(message = "Diligenciar campo obligatorio")
+    @Size(max = 15)
+    @Column(nullable = false ,length = 15)
     private String celular;
 
-    @Column(length = 50)
+    @NotBlank(message = "Diligenciar campo obligatorio")
+    @Size(max = 50)
+    @Column(nullable = false ,length = 50)
     private String eps;
 
     private Boolean estado = true;
