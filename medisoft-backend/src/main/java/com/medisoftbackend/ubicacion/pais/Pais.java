@@ -18,12 +18,12 @@ public class Pais {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
 
+    @Column(name = "codigo_numerico", unique = true, length = 3)
+    private String codigo;
+
     @Column(name = "nombre_pais",nullable = false, unique = true, length = 50)
-    private String nombrePais;
+    private String nombre;
 
     @Column(nullable = false, unique = true, length = 50)
     private String nacionalidad;
-
-    @Column(name = "codigo_iso", unique = true, length = 3)
-    private String codigoIso;
 }

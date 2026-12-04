@@ -1,5 +1,6 @@
 package com.medisoftbackend.ubicacion.departamentos;
 
+import com.medisoftbackend.ubicacion.pais.Pais;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -12,15 +13,19 @@ import lombok.Setter;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-public class Departamentos {
+public class Departamento {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+    private Long id;
+
+    @Column(name = "codigo_departamento", unique = true, nullable = false, length = 5)
+    private String codigo;
 
     @Column(name = "nombre_departamento", nullable = false, unique = true, length = 50)
-    private String nombreDeDepartamentos;
+    private String nombre;
 
-    @Column(name = "codigo_iso", unique = true, nullable = false, length = 5)
-    private String codidoIso;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "pais_id", unique = true, nullable = false)
+    private Pais pais;
 }
