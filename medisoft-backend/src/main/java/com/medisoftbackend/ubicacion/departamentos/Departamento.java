@@ -26,6 +26,6 @@ public class Departamento {
     private String nombre;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "pais_id", unique = true, nullable = false)
+    @JoinColumn(name = "pais_id", nullable = false)
     private Pais pais;
 }
