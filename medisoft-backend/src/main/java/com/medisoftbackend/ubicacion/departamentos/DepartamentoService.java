@@ -20,18 +20,9 @@ public class DepartamentoService {
                 toList();
     }
 
-    @Transactional(readOnly = true)
-    public List<DepartamentoResponseDTO> consultaPorCodigoPais(String codigoPais){
-        return departamentoRepository.findBYPaisCodigoOrderByNombreAsc(codigoPais)
-                .stream()
-                .map(this::convertirADTO).
-                toList();
-    }
-
     private DepartamentoResponseDTO convertirADTO(Departamento departamento){
         return new DepartamentoResponseDTO(
                 departamento.getId(),
-                departamento.getCodigo(),
                 departamento.getNombre()
         );
     }

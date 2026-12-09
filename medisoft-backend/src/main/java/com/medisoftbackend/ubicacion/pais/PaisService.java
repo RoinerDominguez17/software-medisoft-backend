@@ -13,12 +13,17 @@ public class PaisService {
     private final PaisRepository paisRepository;
 
     @Transactional(readOnly = true)
-    public List<Pais> ListadoDePaises(){
-        return paisRepository.findAllByOrderByNombreAsc();
+    public List<PaisResponseDTO> listadoDePaises(){
+        return paisRepository.findAllByOrderByNombreAsc().
+                stream().
+                map(this::convertirADTO).
+                toList();
     }
 
-    @Transactional(readOnly = true)
-    public List<Pais> ConsultarPorNombre(String nombrePais){
-        return paisRepository.findByNombreContainingIgnoreCaseOrderByNombreAcs(nombrePais);
+    public PaisResponseDTO convertirADTO(Pais pais){
+        return new PaisResponseDTO(
+                pais.getId(),
+                pais.getNombre()
+        );
     }
 }

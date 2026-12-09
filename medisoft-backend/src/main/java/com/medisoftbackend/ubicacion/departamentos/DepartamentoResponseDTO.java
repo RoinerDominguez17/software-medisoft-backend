@@ -8,6 +8,5 @@ import lombok.RequiredArgsConstructor;
 public class DepartamentoResponseDTO {
 
     private final Long id;
-    private final String codigo;
     private final String nombre;
 }

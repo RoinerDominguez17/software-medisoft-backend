@@ -10,7 +10,4 @@ public interface DepartamentoRepository extends JpaRepository<Departamento, Long
 
     // Busca por el ID interno del país
     List<Departamento> findByPaisIdOrderByNombreAsc(Long idPais);
-
-    // Busca por el código del país
-    List<Departamento> findBYPaisCodigoOrderByNombreAsc(String codigoPais);
 }
