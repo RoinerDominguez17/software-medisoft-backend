@@ -1,6 +1,7 @@
 package com.medisoftbackend.paciente;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.medisoftbackend.ubicacion.pais.Pais;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import lombok.*;
@@ -50,8 +51,19 @@ public class Paciente {
     @NotNull(message = "Diligenciar campo obligatorio")
     @Past(message = "Debe ingresar fecha de nacimiento valida")
     @JsonFormat (pattern = "dd-MM-yyyy")
-    @Column(nullable = false)
+    @Column(name = "fecha_nacimiento",nullable = false)
     private LocalDate fechaNacimiento;
+
+    @Column(name = "fecha_registro",nullable = false, updatable = false)
+    private LocalDate fechaRegistro;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "nacionalidad_id", nullable = false)
+    private Pais nacionalidad;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "municipio_id", nullable = false)
+    private String municipioResidencia;
 
     @NotBlank(message = "Diligenciar campo obligatorio")
     @Email(message = "Ingrese un correo valido")
@@ -75,8 +87,12 @@ public class Paciente {
 
     @NotBlank(message = "Diligenciar campo obligatorio")
     @Size(max = 50)
-    @Column(nullable = false ,length = 50)
+    @Column(name = "eps_aseguradora",nullable = false ,length = 50)
     private String eps;
 
+    @Column(name = "regimen_eps",nullable = false,length = 50)
+    private String regimen;
+
+    @Column(nullable = false,length = 15)
     private Boolean estado = true;
 }
