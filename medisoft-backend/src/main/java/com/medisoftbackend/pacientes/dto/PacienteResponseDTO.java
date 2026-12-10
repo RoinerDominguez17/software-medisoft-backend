@@ -1,4 +1,4 @@
-package com.medisoftbackend.paciente;
+package com.medisoftbackend.pacientes.dto;
 
 public record PacienteResponseDTO(
 

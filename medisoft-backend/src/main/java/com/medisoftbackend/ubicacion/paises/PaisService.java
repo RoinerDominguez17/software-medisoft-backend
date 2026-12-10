@@ -1,4 +1,4 @@
-package com.medisoftbackend.ubicacion.pais;
+package com.medisoftbackend.ubicacion.paises;
 
 import org.springframework.transaction.annotation.Transactional;
 import lombok.RequiredArgsConstructor;

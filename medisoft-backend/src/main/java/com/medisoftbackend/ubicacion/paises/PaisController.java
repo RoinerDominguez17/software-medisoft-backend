@@ -1,4 +1,4 @@
-package com.medisoftbackend.ubicacion.pais;
+package com.medisoftbackend.ubicacion.paises;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;

@@ -1,5 +1,7 @@
-package com.medisoftbackend.paciente;
+package com.medisoftbackend.pacientes.service;
 
+import com.medisoftbackend.pacientes.entity.Paciente;
+import com.medisoftbackend.pacientes.repository.PacienteRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

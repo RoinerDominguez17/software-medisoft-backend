@@ -1,4 +1,4 @@
-package com.medisoftbackend.ubicacion.pais;
+package com.medisoftbackend.ubicacion.paises;
 
 public record PaisResponseDTO(
         Long id,

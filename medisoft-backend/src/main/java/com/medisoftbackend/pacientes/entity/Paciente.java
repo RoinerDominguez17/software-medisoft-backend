@@ -1,7 +1,7 @@
-package com.medisoftbackend.paciente;
+package com.medisoftbackend.pacientes.entity;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
-import com.medisoftbackend.ubicacion.pais.Pais;
+import com.medisoftbackend.ubicacion.paises.Pais;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import lombok.*;

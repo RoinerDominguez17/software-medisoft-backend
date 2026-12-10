@@ -1,4 +1,4 @@
-package com.medisoftbackend.ubicacion.pais;
+package com.medisoftbackend.ubicacion.paises;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;

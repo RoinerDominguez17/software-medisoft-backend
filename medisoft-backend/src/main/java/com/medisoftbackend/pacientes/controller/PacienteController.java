@@ -1,5 +1,7 @@
-package com.medisoftbackend.paciente;
+package com.medisoftbackend.pacientes.controller;
 
+import com.medisoftbackend.pacientes.entity.Paciente;
+import com.medisoftbackend.pacientes.service.PacienteService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;

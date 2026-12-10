@@ -1,6 +1,6 @@
 package com.medisoftbackend.ubicacion.departamentos;
 
-import com.medisoftbackend.ubicacion.pais.Pais;
+import com.medisoftbackend.ubicacion.paises.Pais;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
