@@ -3,10 +3,10 @@ package com.medisoftbackend.pacientes.service;
 import com.medisoftbackend.pacientes.dto.PacienteCreateDTO;
 import com.medisoftbackend.pacientes.dto.PacienteResponseDTO;
 import com.medisoftbackend.pacientes.entity.Paciente;
+import com.medisoftbackend.pacientes.mapper.PacienteMapper;
 import com.medisoftbackend.pacientes.repository.PacienteRepository;
 import com.medisoftbackend.ubicacion.municipios.Municipio;
 import com.medisoftbackend.ubicacion.municipios.MunicipioRepository;
-import com.medisoftbackend.ubicacion.paises.Pais;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -20,6 +20,7 @@ public class PacienteService {
 
     private final PacienteRepository pacienteRepository;
     private final MunicipioRepository municipioRepository;
+    private final PacienteMapper pacienteMapper;
 
     @Transactional
     public PacienteResponseDTO registrarPaciente(PacienteCreateDTO request) {
@@ -31,26 +32,11 @@ public class PacienteService {
         Municipio municipio = municipioRepository.findById(request.idMunicipio()).
                 orElseThrow(() -> new EntityNotFoundException("El municipio seleccionado no existe"));
 
-        Paciente paciente = new Paciente();
-
-        paciente.setNumeroDocumento(request.numeroDocumento());
-        paciente.setPrimerNombre(request.primerNombre());
-        paciente.setSegundoNombre(request.segundoNombre());
-        paciente.setPrimerApellido(request.primerApellido());
-        paciente.setSegundoApellido(request.segundoApellido());
-        paciente.setSexo(request.sexo());
-        paciente.setFechaNacimiento(request.fechaNacimiento());
-        paciente.setEmail(request.email());
+        Paciente paciente = pacienteMapper.toEntity(request);
         paciente.setMunicipio(municipio);
-        paciente.setDireccion(request.direccion());
-        paciente.setTelefono(request.telefono());
-        paciente.setCelular(request.celular());
-        paciente.setEps(request.eps());
-        paciente.setRegimen(request.regimen());
-        paciente.setEstado(true);
 
         Paciente pacienteGuardado = pacienteRepository.save(paciente);
-        return convertirADTO(pacienteGuardado);
+        return pacienteMapper.toDTO(pacienteGuardado);
     }
 
     @Transactional(readOnly = true)
@@ -79,6 +65,7 @@ public class PacienteService {
         pacienteExistente.setCelular(datosNuevos.getCelular());
         pacienteExistente.setSexo(datosNuevos.getSexo());
         pacienteExistente.setEps(datosNuevos.getEps());
+        pacienteExistente.setRegimen(datosNuevos.getRegimen());
         pacienteExistente.setEstado(datosNuevos.getEstado());
 
         return pacienteRepository.save(pacienteExistente);
@@ -88,5 +75,25 @@ public class PacienteService {
     public void eliminarPaciente(String numeroDocumento) {
         Paciente pacienteExistente = consultarPaciente(numeroDocumento);
         pacienteRepository.delete(pacienteExistente);
+    }
+
+    public PacienteResponseDTO convertirADTO(Paciente paciente) {
+        return new PacienteResponseDTO(
+                paciente.getNumeroDocumento(),
+                paciente.getPrimerNombre(),
+                paciente.getSegundoNombre(),
+                paciente.getPrimerApellido(),
+                paciente.getSegundoApellido(),
+                paciente.getSexo(),
+                paciente.getFechaNacimiento(),
+                paciente.getMunicipio(),
+                paciente.getEmail(),
+                paciente.getDireccion(),
+                paciente.getTelefono(),
+                paciente.getCelular(),
+                paciente.getEps(),
+                paciente.getRegimen(),
+                paciente.getEstado()
+        );
     }
 }
