@@ -1,7 +1,13 @@
 package com.medisoftbackend.pacientes.service;
 
+import com.medisoftbackend.pacientes.dto.PacienteCreateDTO;
+import com.medisoftbackend.pacientes.dto.PacienteResponseDTO;
 import com.medisoftbackend.pacientes.entity.Paciente;
 import com.medisoftbackend.pacientes.repository.PacienteRepository;
+import com.medisoftbackend.ubicacion.municipios.Municipio;
+import com.medisoftbackend.ubicacion.municipios.MunicipioRepository;
+import com.medisoftbackend.ubicacion.paises.Pais;
+import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -13,11 +19,38 @@ import java.util.List;
 public class PacienteService {
 
     private final PacienteRepository pacienteRepository;
+    private final MunicipioRepository municipioRepository;
 
     @Transactional
-    public Paciente registrarPaciente(Paciente paciente) {
+    public PacienteResponseDTO registrarPaciente(PacienteCreateDTO request) {
+
+        if (pacienteRepository.existsByNumeroDocumento(request.numeroDocumento())){
+            throw new IllegalArgumentException("Numero de documento ya existe");
+        }
+
+        Municipio municipio = municipioRepository.findById(request.idMunicipio()).
+                orElseThrow(() -> new EntityNotFoundException("El municipio seleccionado no existe"));
+
+        Paciente paciente = new Paciente();
+
+        paciente.setNumeroDocumento(request.numeroDocumento());
+        paciente.setPrimerNombre(request.primerNombre());
+        paciente.setSegundoNombre(request.segundoNombre());
+        paciente.setPrimerApellido(request.primerApellido());
+        paciente.setSegundoApellido(request.segundoApellido());
+        paciente.setSexo(request.sexo());
+        paciente.setFechaNacimiento(request.fechaNacimiento());
+        paciente.setEmail(request.email());
+        paciente.setMunicipio(municipio);
+        paciente.setDireccion(request.direccion());
+        paciente.setTelefono(request.telefono());
+        paciente.setCelular(request.celular());
+        paciente.setEps(request.eps());
+        paciente.setRegimen(request.regimen());
         paciente.setEstado(true);
-        return pacienteRepository.save(paciente);
+
+        Paciente pacienteGuardado = pacienteRepository.save(paciente);
+        return convertirADTO(pacienteGuardado);
     }
 
     @Transactional(readOnly = true)

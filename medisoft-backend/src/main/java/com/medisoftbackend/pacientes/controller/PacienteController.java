@@ -1,5 +1,6 @@
 package com.medisoftbackend.pacientes.controller;
 
+import com.medisoftbackend.pacientes.dto.PacienteCreateDTO;
 import com.medisoftbackend.pacientes.entity.Paciente;
 import com.medisoftbackend.pacientes.service.PacienteService;
 import jakarta.validation.Valid;
