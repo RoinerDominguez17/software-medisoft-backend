@@ -31,7 +31,7 @@ public record PacienteCreateDTO(
         LocalDate fechaNacimiento,
 
         @NotNull(message = "Debe seleccionar una opción")
-        Long idMunicipio,
+        Long municipio,
 
         @NotBlank(message = "Diligenciar campo obligatorio")
         @Email(message = "Ingrese una dirección de correo valida")

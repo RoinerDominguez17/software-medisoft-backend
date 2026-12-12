@@ -2,6 +2,7 @@ package com.medisoftbackend.pacientes.service;
 
 import com.medisoftbackend.pacientes.dto.PacienteCreateDTO;
 import com.medisoftbackend.pacientes.dto.PacienteResponseDTO;
+import com.medisoftbackend.pacientes.dto.PacienteUpdateDTO;
 import com.medisoftbackend.pacientes.entity.Paciente;
 import com.medisoftbackend.pacientes.mapper.PacienteMapper;
 import com.medisoftbackend.pacientes.repository.PacienteRepository;
@@ -22,6 +23,7 @@ public class PacienteService {
     private final MunicipioRepository municipioRepository;
     private final PacienteMapper pacienteMapper;
 
+    //Registrar pacientes
     @Transactional
     public PacienteResponseDTO registrarPaciente(PacienteCreateDTO request) {
 
@@ -29,7 +31,7 @@ public class PacienteService {
             throw new IllegalArgumentException("Numero de documento ya existe");
         }
 
-        Municipio municipio = municipioRepository.findById(request.idMunicipio()).
+        Municipio municipio = municipioRepository.findById(request.municipio()).
                 orElseThrow(() -> new EntityNotFoundException("El municipio seleccionado no existe"));
 
         Paciente paciente = pacienteMapper.toEntity(request);
@@ -39,61 +41,50 @@ public class PacienteService {
         return pacienteMapper.toDTO(pacienteGuardado);
     }
 
-    @Transactional(readOnly = true)
-    public List<Paciente> listadoPacientes() {
-        return pacienteRepository.findAll();
-    }
-
-    @Transactional(readOnly = true)
-    public Paciente consultarPaciente(String numeroDocumento) {
-        return pacienteRepository.findByNumeroDocumento(numeroDocumento).orElseThrow(()
-                -> new RuntimeException("Paciente no encontrado"));
-    }
-
+    //Actualizar pacientes
     @Transactional
-    public Paciente actualizarPaciente(String numeroDocumento, Paciente datosNuevos) {
+    public PacienteResponseDTO actualizarPaciente(String numeroDocumento, PacienteUpdateDTO pacienteUpdate) {
 
-        Paciente pacienteExistente = consultarPaciente(numeroDocumento);
+        Paciente pacienteExistente = pacienteRepository.findByNumeroDocumento(numeroDocumento)
+                .orElseThrow(() -> new RuntimeException("Paciente no encontrado"));
 
-        pacienteExistente.setPrimerNombre(datosNuevos.getPrimerNombre());
-        pacienteExistente.setSegundoNombre(datosNuevos.getSegundoNombre());
-        pacienteExistente.setPrimerApellido(datosNuevos.getPrimerApellido());
-        pacienteExistente.setSegundoApellido(datosNuevos.getSegundoApellido());
-        pacienteExistente.setDireccion(datosNuevos.getDireccion());
-        pacienteExistente.setTelefono(datosNuevos.getTelefono());
-        pacienteExistente.setEmail(datosNuevos.getEmail());
-        pacienteExistente.setCelular(datosNuevos.getCelular());
-        pacienteExistente.setSexo(datosNuevos.getSexo());
-        pacienteExistente.setEps(datosNuevos.getEps());
-        pacienteExistente.setRegimen(datosNuevos.getRegimen());
-        pacienteExistente.setEstado(datosNuevos.getEstado());
+        pacienteMapper.updateEntity(pacienteUpdate, pacienteExistente);
 
-        return pacienteRepository.save(pacienteExistente);
+        if (pacienteUpdate.municipio() != null){
+            Municipio municipio = municipioRepository.findById(pacienteUpdate.municipio())
+                    .orElseThrow(() -> new RuntimeException("Municipio no encontrado"));
+
+            pacienteExistente.setMunicipio(municipio);
+        }
+
+        Paciente pacienteGuardado = pacienteRepository.save(pacienteExistente);
+        return pacienteMapper.toDTO(pacienteGuardado);
+    }
+
+    //Consultar registro de pacientes
+    @Transactional(readOnly = true)
+    public List<PacienteResponseDTO> listadoPacientes() {
+
+        List<Paciente> pacientes = pacienteRepository.findAll();
+
+        return pacienteMapper.toResponseDTOList(pacientes);
+    }
+
+    //Consulta de paciente por identificación
+    @Transactional(readOnly = true)
+    public PacienteResponseDTO consultarPacientePorIdentificacion(String numeroDocumento) {
+
+        Paciente paciente = pacienteRepository.findByNumeroDocumento(numeroDocumento)
+                .orElseThrow(() -> new RuntimeException("Paciente no encontrado"));
+
+        return pacienteMapper.toDTO(paciente);
     }
 
     @Transactional
     public void eliminarPaciente(String numeroDocumento) {
-        Paciente pacienteExistente = consultarPaciente(numeroDocumento);
-        pacienteRepository.delete(pacienteExistente);
-    }
+        Paciente pacienteExistente = pacienteRepository.findByNumeroDocumento(numeroDocumento)
+                .orElseThrow(() -> new RuntimeException("Paciente no encontrado"));
 
-    public PacienteResponseDTO convertirADTO(Paciente paciente) {
-        return new PacienteResponseDTO(
-                paciente.getNumeroDocumento(),
-                paciente.getPrimerNombre(),
-                paciente.getSegundoNombre(),
-                paciente.getPrimerApellido(),
-                paciente.getSegundoApellido(),
-                paciente.getSexo(),
-                paciente.getFechaNacimiento(),
-                paciente.getMunicipio(),
-                paciente.getEmail(),
-                paciente.getDireccion(),
-                paciente.getTelefono(),
-                paciente.getCelular(),
-                paciente.getEps(),
-                paciente.getRegimen(),
-                paciente.getEstado()
-        );
+        pacienteRepository.delete(pacienteExistente);
     }
 }
